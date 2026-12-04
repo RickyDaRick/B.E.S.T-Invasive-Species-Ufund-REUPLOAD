@@ -1,0 +1,91 @@
+*{
+    box-sizing: border-box;
+    font-family: 'Arimo', Arial, Helvetica, sans-serif;
+}
+.proposals-main{
+    padding: 20px 5%;
+}
+.message{
+    text-align: center;
+    margin-top: 70px;
+}
+.page-title{
+    text-align: center;
+    margin-top: 40px;
+}
+.search-section{
+    display: flex;
+    justify-content: center;
+    margin: 15px 0 25px;
+}
+.search-input{
+    padding: 10px;
+    width: 60%;
+}
+.columns{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+.column{
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 6px;
+    padding: 12px;
+    min-height: 200px;
+}
+.column h3{
+    text-align: center;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+}
+.proposal-card{
+    background-color: #209bcf;
+    color: black;
+    border-radius: 3px;
+    box-shadow: 0 0 3px 3px rgba(0, 0, 0, 0.15);
+    padding: 12px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+.proposal-card h4{
+    margin: 0 0 6px;
+}
+.proposal-card p{
+    margin: 0 0 8px;
+}
+.details{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.85rem;
+}
+.actions{
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+.actions button{
+    padding: 4px 12px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+.approve-btn{
+    background-color: rgba(30, 120, 50, 0.85);
+}
+.reject-btn{
+    background-color: rgba(160, 30, 30, 0.85);
+}
+.empty{
+    text-align: center;
+    color: #555;
+}
+@media (max-width: 900px){
+    .columns{
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,53 @@
+*{
+    margin: 0px;
+    padding: 5px;
+    box-sizing: border-box;
+    font-family: 'Arimo', Arial, Helvetica, sans-serif;
+}
+h2{
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+label{
+    margin-left: 25%;
+    font-size: 17px;
+    margin-bottom: 10px;
+    color:black;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    width: 50%;
+}
+label *{
+    font-size: 16px;
+}
+.goal-input{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.goal-input input{
+    flex: 1;
+    min-width: 0;
+}
+.goal-input span{
+    min-width: 48px;
+}
+body{
+    background-color: #f8f6da;
+}
+form{
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+button{
+    width: 300px;
+    text-align: center;
+    margin-left: calc(50% - 150px);
+}
+p{
+    color:red;
+    text-align: center;
+}

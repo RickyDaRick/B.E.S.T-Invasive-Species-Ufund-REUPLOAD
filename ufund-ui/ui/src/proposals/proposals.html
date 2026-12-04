@@ -1,0 +1,70 @@
+<main class="proposals-main">
+  @if (!user) {
+    <p class="message">Log in to see proposals.</p>
+  } @else {
+    @if (!isManager) {
+      <app-need-create (created)="loadProposals()"></app-need-create>
+    }
+
+    <h2 class="page-title">{{ isManager ? 'All Proposals' : 'My Proposals' }}</h2>
+    <div class="search-section">
+      <input
+        type="text"
+        class="search-input"
+        [(ngModel)]="searchQuery"
+        (input)="loadProposals()"
+        placeholder="Search proposals..."
+      />
+    </div>
+
+    <div class="columns">
+      <section class="column">
+        <h3>In Consideration ({{ pending.length }})</h3>
+        @for (need of pending; track need.id) {
+          <ng-container *ngTemplateOutlet="proposalCard; context: { $implicit: need }"></ng-container>
+        } @empty {
+          <p class="empty">Nothing here.</p>
+        }
+      </section>
+
+      <section class="column">
+        <h3>Approved ({{ approved.length }})</h3>
+        @for (need of approved; track need.id) {
+          <ng-container *ngTemplateOutlet="proposalCard; context: { $implicit: need }"></ng-container>
+        } @empty {
+          <p class="empty">Nothing here.</p>
+        }
+      </section>
+
+      <section class="column">
+        <h3>Rejected ({{ rejected.length }})</h3>
+        @for (need of rejected; track need.id) {
+          <ng-container *ngTemplateOutlet="proposalCard; context: { $implicit: need }"></ng-container>
+        } @empty {
+          <p class="empty">Nothing here.</p>
+        }
+      </section>
+    </div>
+  }
+</main>
+
+<ng-template #proposalCard let-need>
+  <div class="proposal-card">
+    <h4>{{ need.name }}</h4>
+    <p>{{ need.description }}</p>
+    <div class="details">
+      <span><strong>Goal:</strong> {{ formatGoal(need) }}</span>
+      <span><strong>Location:</strong> {{ need.location }}</span>
+      @if (isManager) {
+        <span><strong>Proposed by:</strong> {{ need.proposedBy || 'unknown' }}</span>
+      }
+      <span><strong>Votes:</strong> {{ need.votes ?? 0 }}</span>
+    </div>
+    @if (isManager && need.proposalStatus === 'PENDING') {
+      <div class="actions">
+        <button type="button" class="approve-btn" (click)="approve(need)">Approve</button>
+        <button type="button" class="reject-btn" (click)="reject(need)">Reject</button>
+      </div>
+    }
+  </div>
+</ng-template>

@@ -1,0 +1,152 @@
+<main class="cupboard-main">
+  <div class="top-bar">
+    <div class="search-section">
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        (input)="onSearch()"
+        placeholder="Search needs..."
+        class="search-input"
+      />
+      <label for="language"></label>
+      <label for="filter"></label>
+      <select id="filter" [(ngModel)]="selectedFilter">
+        <option value="none">All Needs</option>
+        <option value="hours">Volunteer Hours</option>
+        <option value="price">Monetary Funding</option>
+        <option value="items">Item Donation</option>
+        <option value="proposal">Proposed Needs</option>
+        @if (isManager) {
+          <option value="hidden">Hidden Needs</option>
+        }
+      </select>
+    </div>
+  </div>
+  @if (selectedFilter != 'proposal') {
+    <div class="card-container">
+      @for (need of visibleNeeds; track need.id) {
+        @if (!need.proposal) {
+          <div
+            class="card"
+            [style.background-color]="getCardBackgroundColor(need.type, need.hidden, need.proposal)"
+            [style.border]="getBorder(need.hidden)"
+          >
+            <h2>{{ need.name }}</h2>
+            <p>{{ need.description }}</p>
+            <div class="card-details">
+              <span><strong>Location:</strong> {{ need.location }}</span>
+              <span
+                ><strong>Progress:</strong> {{ formatAmount(need.type, need.progress) }} of
+                {{ formatAmount(need.type, need.goal) }}
+              </span>
+              @if (isOverGoal(need)) {
+                <span class="goal-met">✓ Goal met</span>
+              }
+              @if (need.type === 1) {
+                <span><strong>Ends:</strong> {{ need.endDate }}</span>
+              }
+            </div>
+
+            <div
+              class="progress-bar"
+              role="progressbar"
+              [attr.aria-valuenow]="getProgressPercent(need)"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div class="progress-fill" [style.width.%]="getProgressPercent(need)"></div>
+            </div>
+
+            @if (authService.getCurrentUser()?.role === 'manager') {
+              <button type="button" id="edit" [routerLink]="['/needs', need.id, 'edit']">
+                Edit
+              </button>
+            }
+            @if (isManager) {
+              <button type="button" class="hide-btn" (click)="toggleHidden(need, $event)">
+                {{ need.hidden ? 'Unhide' : 'Hide' }}
+              </button>
+            }
+            @if (authService.isLoggedIn() && !isManager) {
+              <button type="button" class="hide-btn" (click)="toggleBasket(need, $event)">
+                {{ isInBasket(need) ? 'Remove from Basket' : 'Add to Basket' }}
+              </button>
+            }
+          </div>
+        }
+      } @empty {
+        <p style="text-align: center; width: 100%">No needs found matching your search.</p>
+      }
+    </div>
+    @if (hasProposals) {
+      <p class="cl">PROPOSED NEEDS:</p>
+    }
+  }
+  <div class="card-container">
+    @for (need of visibleNeeds; track need.id) {
+      @if (need.proposal) {
+        <div
+          class="card"
+          [style.background-color]="getCardBackgroundColor(need.type, need.hidden, need.proposal)"
+          [style.border]="getBorder(need.hidden)"
+        >
+          <h2>{{ need.name }}</h2>
+          <span class="proposal-tag">
+            Proposed{{ isManager ? ' · ' + (need.votes ?? 0) + ' votes' : '' }}
+          </span>
+          <p>{{ need.description }}</p>
+          <div class="card-details">
+            <span><strong>Location:</strong> {{ need.location }}</span>
+            <span
+              ><strong>Progress:</strong> {{ formatAmount(need.type, need.progress) }} of
+              {{ formatAmount(need.type, need.goal) }}
+            </span>
+            @if (isOverGoal(need)) {
+              <span class="goal-met">✓ Goal met</span>
+            }
+            @if (need.type === 1) {
+              <span><strong>Ends:</strong> {{ need.endDate }}</span>
+            }
+          </div>
+
+          <div
+            class="progress-bar"
+            role="progressbar"
+            [attr.aria-valuenow]="getProgressPercent(need)"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div class="progress-fill" [style.width.%]="getProgressPercent(need)"></div>
+          </div>
+
+          @if (authService.getCurrentUser()?.role === 'manager') {
+            <button type="button" id="edit" [routerLink]="['/needs', need.id, 'edit']">Edit</button>
+          }
+          @if (isManager) {
+            <button type="button" class="hide-btn" (click)="toggleHidden(need, $event)">
+              {{ need.hidden ? 'Unhide' : 'Hide' }}
+            </button>
+          }
+          @if (isManager) {
+            <button type="button" class="hide-btn approve-btn" (click)="approve(need, $event)">
+              Approve
+            </button>
+            <button type="button" class="hide-btn reject-btn" (click)="reject(need, $event)">
+              Reject
+            </button>
+          }
+          @if (!isManager && authService.isLoggedIn()) {
+            <button
+              type="button"
+              class="hide-btn"
+              (click)="vote(need, $event)"
+              [disabled]="hasVoted(need)"
+            >
+              {{ hasVoted(need) ? 'Voted ✓' : 'Vote' }}
+            </button>
+          }
+        </div>
+      }
+    }
+  </div>
+</main>

@@ -1,0 +1,39 @@
+<button id="back" type="submit" routerLink="">Back</button>
+<div class="login-page-wrapper">
+  <div class="underlay"></div>
+  <div class="panel">
+    <p id="mainText">Login</p>
+    <form (submit)="onLogin(); $event.preventDefault()">
+      <div id="contents">
+        <p>
+          Username:
+          <input 
+            type="text" 
+            name="username" 
+            placeholder=" Enter username..." 
+            [(ngModel)]="username" 
+            required 
+          />
+        </p>
+        <p>
+          Password:
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter password..."
+            [(ngModel)]="pin" 
+            required
+          />
+        </p>
+      </div>
+      
+      <div id="singin">
+        <p>
+          <button id = "si" type="submit">Sign In</button>
+        </p>
+        <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+        <a routerLink="/signup">Don't have an account? Register here!</a>
+      </div>
+    </form>
+  </div>
+</div>

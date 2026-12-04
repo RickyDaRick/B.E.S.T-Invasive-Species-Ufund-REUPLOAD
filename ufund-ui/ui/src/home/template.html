@@ -1,0 +1,39 @@
+<div class="home-container">
+  <!-- Only show the background image slider and controls when NOT signed in -->
+  <section class="hero-img" [style.background-image]="!currentUser ? 'url(' + slides[currentSlide].img + ')' : 'url(../assets/plant_placeholder.webp)'">
+    
+    <div class="carousel-content">
+      <div *ngIf="currentUser; else guest" style="margin-top: 0px; font-size: 1.2rem; width: 100%; margin-left: 10px;"> 
+        <p class="welcome-text">
+          Hello, <strong>{{ currentUser.username }}</strong>! You are successfully logged in as a <em>{{ currentUser.role }}</em>.
+        </p>
+      </div>
+      
+      <ng-template #guest>
+        <div class="hero-text">
+          <h1>{{ slides[currentSlide].title }}</h1>
+          <h4>{{ slides[currentSlide].text }}</h4>
+          <hr>
+          <p>Please log in or sign up to access features.</p>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Carousel Buttons and Dots only render if NOT logged in -->
+    <ng-container *ngIf="!currentUser">
+      <button class="carousel-btn prev" (click)="prevSlide()">&#10094;</button>
+      <button class="carousel-btn next" (click)="nextSlide()">&#10095;</button>
+      <div class="carousel-dots">
+        <span *ngFor="let slide of slides; let i = index" 
+              [class.active]="i === currentSlide" 
+              (click)="setSlide(i)">
+        </span>
+      </div>
+    </ng-container>
+
+  </section>
+
+  <p class="info">Across the state, non-native plants, insects, and aquatic life push out indigenous wildlife and disrupt local food chains. B.E.S.T. counters this threat by funneling direct financial aid and boots-on-the-ground volunteer work into regional restoration projects. By pairing micro-grants for local conservation crews with organized community workdays, the fund gives New Yorkers a straightforward way to remove invasive populations and restore native balance across the state's forests, parks, and waterways. Every dollar raised stays local, funding essential field supplies like hand tools, safety gear, and native saplings for replanting efforts. Whether pulling knotweed along riverbanks or monitoring forest canopies for destructive beetles, the team works directly alongside neighborhood land trusts to turn conservation goals into immediate physical results.</p>
+  
+  <div class="footer">Contact us at 888-888-8888 or best-ufund@email.com</div>
+</div>

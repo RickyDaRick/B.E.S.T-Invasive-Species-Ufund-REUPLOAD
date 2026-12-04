@@ -1,0 +1,71 @@
+<h2>Edit a Need</h2>
+<form #needForm="ngForm" (ngSubmit)="onSubmit()">
+    <label>
+        Name:
+        <input name="name" [(ngModel)]="need.name" required />
+    </label>
+    <label>
+        Description:
+        <textarea name="description" [(ngModel)]="need.description" required></textarea>
+    </label>
+    <label>
+        Need Type:
+        <select name="type" [(ngModel)]="need.type" (ngModelChange)="onTypeChange()" required>
+            <option [ngValue]="0">Funding</option>
+            <option [ngValue]="1">Volunteer hours</option>
+            <option [ngValue]="2">Physical items</option>
+        </select>
+    </label>
+    <label>
+        Goal:
+        <input type="number"
+            name="goal"
+            [(ngModel)]="need.goal"
+            min="1" max="99999" step="1"
+            oninput="if(this.value.length > 5) this.value = this.value.slice(0, 5);"
+            onkeydown="return ['e', 'E', '+', '-', '.'].includes(event.key) ? false : true;"
+        required />
+    </label>
+    <label>
+        Location:
+        <input name="location" [(ngModel)]="need.location" required />
+    </label>
+    @if (need.type === 1) {
+        <label>
+            Start Date:
+            <input type="date" name="startDate" [(ngModel)]="need.startDate" required />
+        </label>
+        <label>
+            End Date:
+            <input type="date" name="endDate" [(ngModel)]="need.endDate" required />
+        </label>
+    }
+
+    <button type="submit" [disabled]="needForm.invalid || datesInvalid">Save Changes</button>
+    <button type="button" class="delete-btn" (click)="openDeleteDialog()">Delete Need</button>
+</form>
+
+@if (datesInvalid) {
+    <p>End date can't be before the start date.</p>
+}
+@if (errorMessage) {
+    <p>{{ errorMessage }}</p>
+}
+@if (successMessage) {
+    <p>{{ successMessage }}</p>
+}
+
+@if (showDeleteDialog) {
+  <div class="overlay" (click)="cancelDelete()">
+    <div class="dialog" (click)="$event.stopPropagation()">
+      <h3>Delete this need?</h3>
+      <p class="dialog-text">
+        "{{ need.name }}" will be permanently removed. This can't be undone.
+      </p>
+      <div class="dialog-buttons">
+        <button type="button" (click)="cancelDelete()">Cancel</button>
+        <button type="button" class="delete-btn" (click)="onDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+}

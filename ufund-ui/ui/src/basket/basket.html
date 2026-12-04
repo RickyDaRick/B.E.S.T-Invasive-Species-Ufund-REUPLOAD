@@ -1,0 +1,75 @@
+<main class="basket-main">
+    @if (successMessage) { <p class="empty-basket">{{ successMessage }}</p> }
+    @if (errorMessage) { <p class="empty-basket">{{ errorMessage }}</p> }
+
+    @if (needs.length > 0) {
+        <div class="basket-actions">
+            <span>{{ needs.length }} {{ needs.length === 1 ? 'need' : 'needs' }} in your basket</span>
+            <a routerLink="/cupboard" class="hide-btn">Add more needs</a>
+            <button type="button" class="hide-btn" [disabled]="!canCheckout" (click)="checkout()">
+                {{ submitting ? 'Processing...' : 'Confirm donation' }}
+            </button>
+            <button type="button" class="hide-btn clear-btn" (click)="clearBasket()">Clear Basket</button>
+        </div>
+    }
+    <div class="card-container">
+        @for (need of needs; track need.id) {
+            <div class="card" [style.background-color]="getCardBackgroundColor(need.type)">
+                <h2>{{ need.name }}</h2>
+                <p>{{ need.description }}</p>
+                <div class="card-details">
+                    <span><strong>Location:</strong> {{ need.location }}</span>
+                    <span><strong>Progress:</strong>
+                        {{ formatAmount(need.type, need.progress) }} of {{ formatAmount(need.type, need.goal) }}
+                    </span>
+                    @if (need.type === 1) {
+                        <span><strong>Ends:</strong> {{ need.endDate }}</span>
+                    }
+                </div>
+                @if (editingId === need.id) {
+                    <input type="number" min="0" max="99999" step="5" class="amount-input"
+                        oninput="if(this.value.length > 5) this.value = this.value.slice(0, 5);"
+                        onkeydown="return ['e', 'E', '+', '-', '.'].includes(event.key) ? false : true;"
+                        [(ngModel)]="draftAmount"
+                        (click)="$event.stopPropagation()"
+                        (keydown.enter)="saveEdit(need, $event)"
+                        (keydown.escape)="cancelEdit($event)"
+                        placeholder="Amount">
+                    <button type="button" class="hide-btn" (click)="saveEdit(need, $event)">Save</button>
+                    <button type="button" class="hide-btn" (click)="cancelEdit($event)">Cancel</button>
+                } @else {
+                    <span class="amount-display">
+                        <strong>Amount:</strong>
+                        {{ amounts[need.id] ? formatAmount(need.type, amounts[need.id]) : 'Not set' }}
+                    </span>
+                    <button type="button" class="hide-btn" (click)="startEdit(need, $event)">Edit</button>
+                    <button type="button" class="hide-btn" (click)="removeFromBasket(need, $event)">Remove</button>
+                }
+            </div>
+        } @empty {
+            @if (!successMessage) {
+                <p class="empty-basket">
+                    Your basket is empty. <a routerLink="/cupboard">Browse the cupboard</a> to add needs.
+                </p>
+            }
+        }
+    </div>
+    @if (dialog) {
+    <div class="modal-backdrop" (click)="closeDialog()">
+        <div class="modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+            <h2>{{ dialog.title }}</h2>
+            <ul class="modal-lines">
+                @for (line of dialog.lines; track line) {
+                    <li>{{ line }}</li>
+                }
+            </ul>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn modal-cancel" (click)="closeDialog()">Cancel</button>
+                <button type="button" class="modal-btn modal-confirm" (click)="confirmDialog()">
+                    {{ dialog.confirmLabel }}
+                </button>
+            </div>
+        </div>
+    </div>
+}
+</main>

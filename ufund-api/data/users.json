@@ -1,0 +1,5 @@
+[
+  { "username": "Admin", "pin": "4321", "role": "manager", "basket": [] },
+  { "username": "Funder", "pin": "1234", "role": "user", "basket": [1] },
+  { "username": "Bob1234", "pin": "1234", "role": "user", "basket": [] }
+]

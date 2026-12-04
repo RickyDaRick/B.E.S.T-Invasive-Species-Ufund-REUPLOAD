@@ -1,0 +1,62 @@
+<h2>{{ isProposal ? 'Propose a Need' : 'Create a Need' }}</h2>
+<form #needForm="ngForm" (ngSubmit)="onSubmit()">
+    <label>
+        Name:
+        <input name="name" [(ngModel)]="need.name" required />
+    </label>
+    <label>
+        Description:
+        <textarea name="decription" [(ngModel)]="need.description" required></textarea>
+    </label>
+    <label>
+        Need Type:
+        <select name="type" [(ngModel)]="need.type" required>
+            <option [ngValue]="0">Funding</option>
+            <option [ngValue]="1">Volunteer hours</option>
+            <option [ngValue]="2">Physical items</option>
+        </select>
+    </label>
+    <label>
+        Goal:
+        <div class="goal-input">
+            <input type="number"
+                name="goal"
+                [(ngModel)]="need.goal"
+                min="1" max="99999" step="1"
+                oninput="if(this.value.length > 5) this.value = this.value.slice(0, 5);"
+                onkeydown="return ['e', 'E', '+', '-', '.'].includes(event.key) ? false : true;"
+            required/>
+            <span>
+                @switch (need.type) {
+                    @case (0) { $ }
+                    @case (1) { hours }
+                    @case (2) { items }
+                }
+            </span>
+        </div>
+    </label>
+    <label>
+        Location:
+        <input name="location" [(ngModel)]="need.location" required />
+    </label>
+    @if (need.type === 1) {
+    <label>
+        Start Date:
+        <input type="date" name="startDate" [(ngModel)]="need.startDate" required />
+    </label>
+    <label>
+        End Date:
+        <input type="date" name="endDate" [(ngModel)]="need.endDate" required />
+    </label>
+}
+    <button type="submit" [disabled]="needForm.invalid || datesInvalid">{{ isProposal ? 'Propose' : 'Create' }}</button>
+
+@if (datesInvalid){
+    <p>End date can't be before the start date.</p>
+}
+@if (errorMessage) {
+    <p>{{ errorMessage }}</p>
+}
+@if (successMessage) {
+    <p>{{ successMessage }}</p>
+}

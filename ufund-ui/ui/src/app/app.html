@@ -1,0 +1,31 @@
+<header class="header">
+  <nav class="nav-bar">
+    <div class="logo">
+      <img src="../assets/logo.png" alt="Image of B.E.S.T Logo" id = "logo">
+      <p>B.E.S.T. Balancing Ecosystems, Saving Territories</p>
+    </div>
+    <ul class="nav-links">
+      <li><button><a routerLink="/">Home</a></button></li>
+      @if (authService.getCurrentUser()?.role != null) {
+        <li><button><a routerLink="/cupboard">cupboard</a></button></li>
+        <li><button><a routerLink="/proposals">proposals</a></button></li>
+      }
+      @if (authService.getCurrentUser()?.role === 'manager') {
+        <li><button><a routerLink="/needs/new">create need</a></button></li>
+      }
+      @if (authService.getCurrentUser()?.role === 'user') {
+      <li><button><a routerLink="/basket">basket</a></button></li>
+      }
+      <ng-container *ngIf="!authService.isLoggedIn(); else loggedInTemplate">
+        <li><button><a routerLink="/signup">sign up</a></button></li>
+        <li><button><a routerLink="/login">login</a></button></li>
+      </ng-container>
+      <ng-template #loggedInTemplate>
+        <li>
+          <button class="logout-btn" (click)="onLogout()">log out</button>
+        </li>
+      </ng-template>
+    </ul>
+  </nav>
+</header>
+<router-outlet></router-outlet>

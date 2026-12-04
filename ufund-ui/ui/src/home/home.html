@@ -1,0 +1,16 @@
+<section class="hero-img">
+  <div class="hero-text">
+    <h1>About us</h1>
+    <p>lorem ipsum dolar sit amet</p>
+    <button><a href="" class="hero-btn">DONATE</a></button>
+    @if (authService.getCurrentUser()?.role != null){
+       <button><a routerLink="/cupboard" class="hero-btn">CUPBOARD</a></button>
+    }
+    @if (authService.getCurrentUser()?.role === 'manager'){
+      <button><a routerLink="/needs/new" class="hero-btn">CREATE NEED</a></button>
+    }
+    @if (authService.getCurrentUser()?.role === 'user'){
+      <button><a routerLink="basket" class="hero-btn">BASKET</a></button>
+    }
+  </div>
+</section>

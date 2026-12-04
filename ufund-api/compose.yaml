@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: ufund-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ufund
+      POSTGRES_USER: ufund
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-ufund-local-password}
+    ports:
+      - "5433:5432"
+    volumes:
+      - ufund-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ufund -d ufund"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  ufund-postgres-data:
